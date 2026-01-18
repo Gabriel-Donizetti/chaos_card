@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Card Game Core - Updated">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- GameRoom -->
+        <mxCell id="2" value="GameRoom&#10;────────────&#10;- id&#10;- name&#10;- players&#10;- maxPlayers&#10;- status&#10;- settings&#10;- gameEngine&#10;&#10;+ addPlayer()&#10;+ removePlayer()&#10;+ isReady()&#10;+ startGame()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="280" height="260" as="geometry"/>
+        </mxCell>
+
+        <!-- GameEngine -->
+        <mxCell id="3" value="GameEngine&#10;────────────&#10;- turnManager&#10;- state&#10;&#10;+ startGame()&#10;+ executeAction()&#10;+ isGameOver()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="260" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- TurnManager -->
+        <mxCell id="20" value="TurnManager&#10;────────────&#10;- currentPlayerIndex&#10;- turnNumber&#10;&#10;+ startTurn()&#10;+ endTurn()&#10;+ next()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="40" width="260" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- Player -->
+        <mxCell id="4" value="Player&#10;────────────&#10;- id&#10;- name&#10;- life&#10;- deck&#10;- hand&#10;- discardPile&#10;- effects&#10;&#10;+ draw()&#10;+ playCard()&#10;+ isAlive()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="280" height="260" as="geometry"/>
+        </mxCell>
+
+        <!-- Deck -->
+        <mxCell id="5" value="Deck&#10;────────────&#10;- cards&#10;&#10;+ shuffle()&#10;+ draw()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="360" width="200" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Hand -->
+        <mxCell id="6" value="Hand&#10;────────────&#10;- cards&#10;&#10;+ add()&#10;+ remove()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="360" width="200" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Card -->
+        <mxCell id="7" value="Card (abstract)&#10;────────────&#10;- name&#10;- cost&#10;- targetRule&#10;&#10;+ canPlay()&#10;+ createEffects()" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="600" y="100" width="260" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- Effect -->
+        <mxCell id="21" value="Effect (abstract)&#10;────────────&#10;- remainingTurns&#10;- ownerPlayer&#10;&#10;+ onApply()&#10;+ onTurnStart()&#10;+ onExpire()" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="900" y="360" width="280" height="220" as="geometry"/>
+        </mxCell>
+
+        <!-- Cost -->
+        <mxCell id="22" value="Cost (abstract)&#10;────────────&#10;+ canPay(player)&#10;+ pay(player)" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="900" y="100" width="240" height="140" as="geometry"/>
+        </mxCell>
+
+        <!-- TargetRule -->
+        <mxCell id="23" value="TargetRule&#10;────────────&#10;- minTargets&#10;- maxTargets&#10;- allowSelf&#10;&#10;+ validate()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="260" width="240" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Relations -->
+        <mxCell id="30" style="endArrow=block;html=1;" edge="1" parent="1" source="2" target="3"/>
+        <mxCell id="31" style="endArrow=block;html=1;" edge="1" parent="1" source="3" target="20"/>
+        <mxCell id="32" style="endArrow=block;html=1;" edge="1" parent="1" source="3" target="4"/>
+        <mxCell id="33" style="endArrow=block;html=1;" edge="1" parent="1" source="4" target="5"/>
+        <mxCell id="34" style="endArrow=block;html=1;" edge="1" parent="1" source="4" target="6"/>
+        <mxCell id="35" style="endArrow=block;html=1;" edge="1" parent="1" source="7" target="21"/>
+        <mxCell id="36" style="endArrow=block;html=1;" edge="1" parent="1" source="7" target="22"/>
+        <mxCell id="37" style="endArrow=block;html=1;" edge="1" parent="1" source="7" target="23"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

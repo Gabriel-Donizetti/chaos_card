@@ -1,0 +1,64 @@
+card_game/
+│
+├── domain/
+│   ├── game/
+│   │   ├── game_room.py
+│   │   ├── game_engine.py
+│   │   ├── turn_manager.py
+│   │   └── game_state.py
+│   │
+│   ├── player/
+│   │   ├── player.py
+│   │   ├── health.py
+│   │   └── status.py
+│   │
+│   ├── cards/
+│   │   ├── card.py              # abstract
+│   │   ├── card_factory.py
+│   │   ├── card_registry.py
+│   │   └── types/
+│   │       ├── bomb.py
+│   │       ├── poison.py
+│   │       └── heal.py
+│   │
+│   ├── effects/
+│   │   ├── effect.py            # abstract
+│   │   ├── composite.py
+│   │   ├── damage.py
+│   │   ├── poison.py
+│   │   ├── bomb.py
+│   │   └── buff.py
+│   │
+│   ├── targeting/
+│   │   ├── target_rule.py
+│   │   └── strategies.py
+│   │
+│   ├── costs/
+│   │   ├── cost.py              # abstract
+│   │   └── life_cost.py
+│   │
+│   └── deck/
+│       ├── deck.py
+│       ├── hand.py
+│       └── discard_pile.py
+│
+├── application/
+│   ├── actions/
+│   │   ├── play_card.py
+│   │   └── pass_turn.py
+│   │
+│   ├── services/
+│   │   └── game_service.py
+│   │
+│   └── events/
+│       ├── event_bus.py
+│       └── turn_events.py
+│
+├── infrastructure/
+│   └── network/        # futuro (websocket, api)
+│
+├── interface/
+│   └── cli/
+│       └── main.py
+│
+└── tests/
